@@ -2488,15 +2488,32 @@
         // ================================================================
 
      </script>
+document.addEventListener('DOMContentLoaded', function() {
+    const now = new Date();
+    document.getElementById('apptDate').value = now.toISOString().split('T')[0];
+    document.getElementById('apptTime').value = '10:00';
 
-<!-- Chatbase -->
+    populateDepartmentSelect();
+    renderFooterDepts();
+    renderDepartmentCards('featuredDepts', departments, 3);
+    renderDepartmentCards('allDepts', departments);
+    renderDoctorCards('allDoctors', doctors);
+
+    setTimeout(animateStats, 400);
+    showPage('home');
+
+    db.enablePersistence({ synchronizeTabs: true })
+        .then(() => console.log('🔥 Firebase: offline persistence enabled'))
+        .catch((err) => console.warn('⚠️ Firebase persistence:', err));
+
+    console.log('🏥 WeCare Hospitals — Firebase Auth + Firestore ready.');
+});
+</script>
 <script>
 (function () {
     if (!window.chatbase || window.chatbase("getState") !== "initialized") {
         window.chatbase = (...arguments) => {
-            if (!window.chatbase.q) {
-                window.chatbase.q = [];
-            }
+            if (!window.chatbase.q) window.chatbase.q = [];
             window.chatbase.q.push(arguments);
         };
 

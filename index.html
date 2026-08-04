@@ -2487,29 +2487,42 @@
         //  18. INIT
         // ================================================================
 
-        document.addEventListener('DOMContentLoaded', function() {
-            const now = new Date();
-            document.getElementById('apptDate').value = now.toISOString().split('T')[0];
-            document.getElementById('apptTime').value = '10:00';
+     </script>
 
-            populateDepartmentSelect();
-            renderFooterDepts();
-            renderDepartmentCards('featuredDepts', departments, 3);
-            renderDepartmentCards('allDepts', departments);
-            renderDoctorCards('allDoctors', doctors);
+<!-- Chatbase -->
+<script>
+(function () {
+    if (!window.chatbase || window.chatbase("getState") !== "initialized") {
+        window.chatbase = (...arguments) => {
+            if (!window.chatbase.q) {
+                window.chatbase.q = [];
+            }
+            window.chatbase.q.push(arguments);
+        };
 
-            setTimeout(animateStats, 400);
-            showPage('home');
-
-            db.enablePersistence({ synchronizeTabs: true })
-                .then(() => console.log('🔥 Firebase: offline persistence enabled'))
-                .catch((err) => console.warn('⚠️ Firebase persistence:', err));
-
-            console.log('🏥 WeCare Hospitals — Firebase Auth + Firestore ready.');
+        window.chatbase = new Proxy(window.chatbase, {
+            get(target, prop) {
+                if (prop === "q") return target.q;
+                return (...args) => target(prop, ...args);
+            }
         });
-         <script>
-(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="ZyTFypaZE1O6FPwZkADE7";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+    }
+
+    const onLoad = function () {
+        const script = document.createElement("script");
+        script.src = "https://www.chatbase.co/embed.min.js";
+        script.id = "ZyTFypaZE1O6FPwZkADE7";
+        script.domain = "www.chatbase.co";
+        document.body.appendChild(script);
+    };
+
+    if (document.readyState === "complete") {
+        onLoad();
+    } else {
+        window.addEventListener("load", onLoad);
+    }
+})();
 </script>
-    </script>
+
 </body>
 </html>
